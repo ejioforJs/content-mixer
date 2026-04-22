@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3efe8;
+  --background-secondary: #e6ddd0;
+  --surface: rgba(255, 255, 255, 0.76);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --foreground: #111827;
+  --muted: #5f6b7d;
+  --border: rgba(17, 24, 39, 0.1);
+  --accent: #0f7cff;
+  --accent-soft: rgba(15, 124, 255, 0.12);
+  --shadow-strong: rgba(17, 24, 39, 0.24);
+  --font-sans-stack: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono-stack: "IBM Plex Mono", "SFMono-Regular", monospace;
+}
+
+html[data-theme="dark"] {
+  --background: #091120;
+  --background-secondary: #0f1b31;
+  --surface: rgba(8, 16, 31, 0.76);
+  --surface-strong: rgba(12, 22, 40, 0.92);
+  --foreground: #eef3ff;
+  --muted: #9aa7c0;
+  --border: rgba(154, 167, 192, 0.18);
+  --accent: #8bb1ff;
+  --accent-soft: rgba(139, 177, 255, 0.18);
+  --shadow-strong: rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
+  min-height: 100%;
+  overflow-x: hidden;
+  background:
+    linear-gradient(180deg, var(--background-secondary) 0%, var(--background) 32%, var(--background) 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-stack);
+  transition:
+    background 240ms ease,
+    color 240ms ease;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+textarea {
+  resize: none;
+}
+
+::selection {
+  background: rgba(15, 124, 255, 0.2);
+  color: var(--foreground);
 }
